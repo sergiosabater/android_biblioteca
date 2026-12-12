@@ -13,13 +13,13 @@ import com.example.biblioteca.model.Llibre
 class LlibreViewHolder(itemView: View) :
     RecyclerView.ViewHolder(itemView) {
 
-        private val tvTitol: TextView = itemView.findViewById(R.id.tvTitol)
-        private val tvAutor: TextView = itemView.findViewById(R.id.tvAutor)
-        private val tvGenereAny: TextView = itemView.findViewById(R.id.tvGenereAny)
-        private val rbValoracio: RatingBar = itemView.findViewById(R.id.rbValoracio)
-        private val tvDisponibilitat: TextView = itemView.findViewById(R.id.tvTitol)
+    private val tvTitol: TextView = itemView.findViewById(R.id.tvTitol)
+    private val tvAutor: TextView = itemView.findViewById(R.id.tvAutor)
+    private val tvGenereAny: TextView = itemView.findViewById(R.id.tvGenereAny)
+    private val rbValoracio: RatingBar = itemView.findViewById(R.id.rbValoracio)
+    private val tvDisponibilitat: TextView = itemView.findViewById(R.id.tvTitol)
 
-    fun renderitza(llibre: Llibre){
+    fun renderitza(llibre: Llibre) {
         tvTitol.text = llibre.titol
         tvAutor.text = llibre.autor
         tvGenereAny.text = "${llibre.genere.nom} · ${llibre.any}"
@@ -34,7 +34,7 @@ class LlibreViewHolder(itemView: View) :
 
         tvDisponibilitat.setTextColor(ContextCompat.getColor(itemView.context, colorDisponibilitat))
 
-        itemView.alpha = if(llibre.disponibilitat == Disponibilitat.Prestat) 0.5f else 1f
+        itemView.alpha = if (llibre.disponibilitat == Disponibilitat.Prestat) 0.5f else 1f
     }
 
 

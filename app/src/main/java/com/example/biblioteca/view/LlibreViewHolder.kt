@@ -17,7 +17,7 @@ class LlibreViewHolder(itemView: View) :
     private val tvAutor: TextView = itemView.findViewById(R.id.tvAutor)
     private val tvGenereAny: TextView = itemView.findViewById(R.id.tvGenereAny)
     private val rbValoracio: RatingBar = itemView.findViewById(R.id.rbValoracio)
-    private val tvDisponibilitat: TextView = itemView.findViewById(R.id.tvTitol)
+    private val tvDisponibilitat: TextView = itemView.findViewById(R.id.tvDisponibilitat)
 
     fun renderitza(llibre: Llibre) {
         tvTitol.text = llibre.titol

@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Biblioteca</string>
+    <string name="desc_valoracio">Valoració: %1$.1f de 5</string>
 </resources>

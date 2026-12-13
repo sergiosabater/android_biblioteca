@@ -8,18 +8,18 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.commit
+import androidx.fragment.app.replace
 import androidx.fragment.app.viewModels
 import androidx.recyclerview.widget.RecyclerView
 import com.example.biblioteca.R
-import com.example.biblioteca.model.Disponibilitat
 import com.example.biblioteca.model.Llibre
-import com.example.biblioteca.model.LlibresRepository
 import com.example.biblioteca.viewmodel.LlibresViewModel
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.textfield.TextInputEditText
 
-class LlibresFragment : Fragment() {
+class LlibresFragment : Fragment(), OnLlibreClickListener {
 
     private val viewModel: LlibresViewModel by viewModels()
 
@@ -64,7 +64,8 @@ class LlibresFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        adapter = LlibresAdapter()
+        val listener: OnLlibreClickListener = this
+        adapter = LlibresAdapter(listener)
         recyclerView.adapter = adapter
     }
 
@@ -126,6 +127,14 @@ class LlibresFragment : Fragment() {
     private fun observeViewModel() {
         viewModel.llibres.observe(viewLifecycleOwner) { llibres ->
             adapter.setLlibres(llibres)
+        }
+    }
+
+    override fun onLlibreClick(llibre: Llibre) {
+        parentFragmentManager.commit {
+            replace(R.id.fragmentContainer, DetallLlibreFragment.newInstance(llibre.id))
+            addToBackStack(null)
+            setReorderingAllowed(true)
         }
     }
 

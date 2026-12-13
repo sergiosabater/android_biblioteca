@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.biblioteca.R
 import com.example.biblioteca.model.Llibre
 
-class LlibresAdapter : RecyclerView.Adapter<LlibreViewHolder>() {
+class LlibresAdapter(private val listener: OnLlibreClickListener) : RecyclerView.Adapter<LlibreViewHolder>() {
     private var llibres: List<Llibre> = emptyList()
 
     fun setLlibres(nousLlibres: List<Llibre>) {
@@ -23,7 +23,9 @@ class LlibresAdapter : RecyclerView.Adapter<LlibreViewHolder>() {
     }
 
     override fun onBindViewHolder(holder: LlibreViewHolder, position: Int) {
-        holder.renderitza(llibres[position])
+        val llibre = llibres[position]
+        holder.renderitza(llibre)
+        holder.itemView.setOnClickListener { listener.onLlibreClick(llibre) }
     }
 
     override fun getItemCount(): Int {
